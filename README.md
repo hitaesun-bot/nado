@@ -88,7 +88,7 @@ npm run start
 ## GitHub 푸시 방법 (Git Push Commands)
 
 ```bash
-# 1. 변경사항 추가 및 커밋
+# 1. 변경사항 추가 및 커밋 (src 폴더 포함 전체 파일)
 git add .
 git commit -m "feat: Living Trend Furniture Design Proposal web app"
 
@@ -99,6 +99,24 @@ git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
 # 3. GitHub에 푸시
 git push -u origin main
 ```
+
+---
+
+## Vercel 배포 가이드 (Vercel Deployment)
+
+본 프로젝트는 Vercel 배포를 위한 `vercel.json` 설정이 완비되어 있습니다.
+
+1. [Vercel](https://vercel.com)에 로그인 후 **"Add New Project"**를 클릭하고 GitHub 리포지토리를 임포트합니다.
+2. **Framework Preset**: `Vite` 선택
+3. **Root Directory**: `./` (기본값)
+4. **Build Command**: `vite build` (기본값)
+5. **Output Directory**: `dist` (기본값)
+6. **Environment Variables**:
+   - `GEMINI_API_KEY`: 발급받은 Google Gemini API 키 (선택 사항)
+7. **Deploy** 버튼을 누르면 배포가 완료됩니다.
+
+> 💡 **참고 (`Failed to resolve /src/main.tsx` 에러 발생 시 해결법)**:
+> GitHub 저장소에 `src/` 디렉토리와 `src/main.tsx` 파일이 정상적으로 포함되어 있는지 확인하세요. 만약 누락되었다면 `git add src/` 후 다시 커밋·푸시하거나 AI Studio 메뉴의 **"Export to GitHub"**를 통해 전체 소스코드를 내보내시면 됩니다.
 
 ---
 
